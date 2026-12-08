@@ -40,7 +40,7 @@ export class Login {
       try {
         const res:any = await this.authService.login(data().value())
         toast.success('Login success')
-        localStorage.setItem("token",res.data.accessToken)
+        this.authService.saveToken(res.data.accessToken)
         console.log(res);
         const payload = this.authService.getPayloadFromToken()
         if(payload.role === "admin") {

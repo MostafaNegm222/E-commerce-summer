@@ -75,6 +75,7 @@ The frontend needs no environment variables.
 
 ## 7. Screenshots / Demo
 
+- Live storefront: https://e-commerce-summer.vercel.app
 - Deployed API: https://e-commerce-summer-fzvj.vercel.app
 
 ## 8. Running Tests

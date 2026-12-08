@@ -1,18 +1,71 @@
-<app-page-section [title]="`${productServices.product.value()?.data?.name || 'Product'} Page`">
+<app-page-section title="Product Details">
 
-  @if(productServices.product.error(); as error) {
-    <h2 class="text-danger text-center">{{error.message}}</h2>
-  }@else if (productServices.product.isLoading()) {
-    <div class="w-50 mx-auto">
-        <app-placeholder></app-placeholder>
+  @if (productServices.product.error(); as error) {
+    <app-empty-state
+      icon="bi-exclamation-triangle"
+      title="We couldn't load this product"
+      [message]="error.message">
+      <a class="btn btn-primary" routerLink="/products">Back to Products</a>
+    </app-empty-state>
+  } @else if (productServices.product.isLoading()) {
+    <div class="detail-loading">
+      <app-placeholder></app-placeholder>
     </div>
-  } @else if (productServices.product.value(); as res ) {
-    @if (res.data ; as product) {
-      <div class="w-50 mx-auto">
-      <app-card [product]="product">
-        <button (click)="router.navigateByUrl('/products')" class="btn btn-primary">Back to Products</button>
-      </app-card>
-    </div>
+  } @else if (productServices.product.value(); as res) {
+    @if (res.data; as product) {
+      <article class="detail surface">
+        <div class="detail__media">
+          <img [src]="product.image?.url" [alt]="product.name || 'Product image'">
+        </div>
+        <div class="detail__body">
+          <a class="detail__back" routerLink="/products">
+            <i class="bi bi-arrow-left"></i> Back to products
+          </a>
+
+          <span class="chip">{{product.category || 'uncategorised'}}</span>
+          <h2 class="detail__title">{{product.name}}</h2>
+          <p class="detail__price">{{product.price | currency}}</p>
+          <p class="detail__description">{{product.description}}</p>
+
+          <dl class="detail__meta">
+            <div>
+              <dt>Name</dt>
+              <dd>{{product.name}}</dd>
+            </div>
+            <div>
+              <dt>Price</dt>
+              <dd>{{product.price | currency}}</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>{{product.category || '—'}}</dd>
+            </div>
+            <div>
+              <dt>Product ID</dt>
+              <dd class="detail__mono">{{product._id}}</dd>
+            </div>
+            <div>
+              <dt>Added</dt>
+              <dd>{{product.createdAt | date:'medium'}}</dd>
+            </div>
+            <div>
+              <dt>Last updated</dt>
+              <dd>{{product.updatedAt | date:'medium'}}</dd>
+            </div>
+          </dl>
+
+          <div class="detail__actions">
+            <button (click)="router.navigateByUrl('/products')" class="btn btn-primary">Back to Products</button>
+          </div>
+        </div>
+      </article>
+    } @else {
+      <app-empty-state
+        icon="bi-bag-x"
+        title="This product is no longer available"
+        message="It may have been removed from the catalogue.">
+        <a class="btn btn-primary" routerLink="/products">Back to Products</a>
+      </app-empty-state>
     }
   }
 </app-page-section>

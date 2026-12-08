@@ -5,6 +5,7 @@ const cors = require("cors")
 const productRouter = require("./routes/product.route")
 const userRouter = require("./routes/user.route")
 const authRouter = require("./routes/auth.route")
+const uploadRouter = require("./routes/upload.route")
 const globalError = require("./middlewares/globalError")
 
 const app = express()
@@ -28,6 +29,7 @@ app.get("/",(req,res) => {
 app.use("/auth",authRouter)
 app.use("/products",productRouter)
 app.use("/users",userRouter)
+app.use("/uploads",uploadRouter)
 
 
 app.use((req,res) => {

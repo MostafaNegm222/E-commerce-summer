@@ -5,7 +5,9 @@ const restrictTo = require("../middlewares/restrictTo")
 
 
 
-router.route("/").get(auth,restrictTo("admin","user"),getAllUsers).post(createUser)
+// The full account list is admin-only: a normal account must not be able to
+// read other people's records.
+router.route("/").get(auth,restrictTo("admin"),getAllUsers).post(createUser)
 
 router.route("/deleted-users").get(getDeletedUsers)
 

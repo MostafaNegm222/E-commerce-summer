@@ -15,9 +15,15 @@ const productSchema = new mongoose.Schema({
         min : [1,'price must positive value'],
     },
     image : {
-        type : String ,
-        required : true ,
-        minLength : [3,'image must be 3 char or more'],
+        url : {
+            type : String ,
+            required : true ,
+            minLength : [3,'image url must be 3 char or more'],
+        },
+        public_id : {
+            type : String ,
+            default : '',
+        },
     },
     category : {
         type : String ,

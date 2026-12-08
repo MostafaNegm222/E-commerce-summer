@@ -42,13 +42,13 @@ exports.getOneUser = catchAsync(async (req,res,next) => {
 
 
 exports.createUser = catchAsync(async (req,res,next) => {
-    // const user = new user(req.body)
-    // await User.save()
     const user = await User.create(req.body)
-    User.isDeleted = undefined
+    // The document we just created still carries the hashed password and the
+    // reset fields, and this route is open to anyone, so trim the response.
+    const { password, resetToken, confirmOTP, OTPExpired, isDeleted, deletedAt, ...safeUser } = user.toObject()
     res.status(201).json({
         success :true ,
-        data : user
+        data : safeUser
     })
 })
 

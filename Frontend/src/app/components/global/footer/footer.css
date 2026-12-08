@@ -1,0 +1,7 @@
+.site-footer {
+  background-color: var(--ink);
+  color: rgba(250, 246, 238, 0.82);
+  text-align: center;
+  padding: 1.35rem 1rem;
+  font-size: 0.88rem;
+}

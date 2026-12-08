@@ -30,20 +30,15 @@
       <small class="text-danger">{{signupForm.email().errors()[0]?.message}}</small>
     }
   </div>
-  <div class="mb-2">
-    <label for="image" class="form-label">image</label>
-    <input
-      type="text"
-      class="form-control"
-      id="image"
-      placeholder="Enter your image..."
-      [formField]="signupForm.image"
-      [class.is-invalid]="showError(signupForm.image())"
-    />
-    @if(showError(signupForm.image())) {
-      <small class="text-danger">{{signupForm.image().errors()[0]?.message}}</small>
-    }
-  </div>
+  <app-image-upload
+    label="Profile image"
+    folder="e-commerce/users"
+    [previewUrl]="signupModel().image.url"
+    (uploaded)="onImageUploaded($event)"
+  ></app-image-upload>
+  @if(showError(signupForm.image.url())) {
+    <small class="text-danger d-block mb-2">{{signupForm.image.url().errors()[0]?.message}}</small>
+  }
   <div class="mb-2">
     <label for="password" class="form-label">Password</label>
     <input

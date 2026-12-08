@@ -1,16 +1,17 @@
 <div class="sidebar-content d-flex flex-column">
 
-  <h2 class="fs-3 text-center mb-5">
-    E-commerce
-  </h2>
+  <a class="sidebar-brand" routerLink="/home">
+    <span class="sidebar-brand__mark"><i class="bi bi-bag-check-fill"></i></span>
+    <span class="sidebar-brand__text">E-commerce</span>
+  </a>
 
-  <ul class="navbar-nav gap-2">
+  <ul class="navbar-nav gap-1 sidebar-nav">
 
     <li class="nav-item">
       <a
-        class="nav-link d-flex align-items-center gap-3 p-3"
+        class="nav-link d-flex align-items-center gap-3"
         routerLink="dashboard"
-        routerLinkActive="active fw-bold"
+        routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
       >
         <i class="bi bi-gear-fill"></i>
@@ -20,9 +21,9 @@
 
     <li class="nav-item">
       <a
-        class="nav-link d-flex align-items-center gap-3 p-3"
+        class="nav-link d-flex align-items-center gap-3"
         routerLink="products"
-        routerLinkActive="active fw-bold"
+        routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
       >
         <i class="bi bi-bag-fill"></i>
@@ -32,9 +33,9 @@
 
     <li class="nav-item">
       <a
-        class="nav-link d-flex align-items-center gap-3 p-3"
+        class="nav-link d-flex align-items-center gap-3"
         routerLink="users"
-        routerLinkActive="active fw-bold"
+        routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
       >
         <i class="bi bi-people-fill"></i>
@@ -45,7 +46,7 @@
   </ul>
 
   <div class="mt-auto">
-    <a class="nav-link d-flex align-items-center gap-3 p-3">
+    <a class="nav-link sidebar-logout d-flex align-items-center gap-3" role="button" (click)="logout()">
       <i class="bi bi-box-arrow-right"></i>
       <span>Logout</span>
     </a>

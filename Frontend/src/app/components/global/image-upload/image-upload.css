@@ -1,3 +1,29 @@
-:host {
-  display: block;
+:host { display: block; }
+
+.img-thumbnail {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px;
+  background-color: var(--card);
+  object-fit: cover;
+  height: 120px;
+  width: 120px;
+}
+
+input[type="file"].form-control {
+  padding: 0.5rem 0.65rem;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+}
+
+input[type="file"]::file-selector-button {
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--paper-2);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
 }

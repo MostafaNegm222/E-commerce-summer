@@ -1,3 +1,85 @@
 <app-page-section title="Manage Users Page">
 
+  <div class="toolbar surface">
+    <div class="row g-3 align-items-end">
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="roleFilter">Filter by role</label>
+        <select
+          class="form-select"
+          id="roleFilter"
+          name="roleFilter"
+          [ngModel]="userService.role()"
+          (ngModelChange)="userService.role.set($event)"
+        >
+          <option value="">All accounts</option>
+          <option value="user">Users</option>
+          <option value="admin">Admins</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-8">
+        @if (userService.users.value(); as res) {
+          <p class="toolbar__hint mb-0">{{res.results}} {{ res.results === 1 ? 'account' : 'accounts' }} shown</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (userService.users.error(); as error) {
+    <div class="surface surface--pad text-center error-panel">
+      <h2 class="h4 mb-2">Can't fetch users</h2>
+      <p class="mb-0 text-secondary">{{error.message}}</p>
+    </div>
+  } @else if (userService.users.isLoading()) {
+    <div class="surface surface--pad placeholder-glow">
+      @for (row of [1,2,3]; track $index) {
+        <p class="mb-3">
+          <span class="placeholder col-4"></span>
+          <span class="placeholder col-3"></span>
+          <span class="placeholder col-2"></span>
+        </p>
+      }
+    </div>
+  } @else if (userService.users.value(); as res) {
+    @if (res.data?.length) {
+      <div class="surface table-wrap">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th scope="col">User</th>
+              <th scope="col">Email</th>
+              <th scope="col">Role</th>
+              <th scope="col">Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of res.data; track user._id) {
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    @if (imageUrl(user.image)) {
+                      <img [src]="imageUrl(user.image)" [alt]="user.name" class="user-cell__avatar">
+                    } @else {
+                      <span class="user-cell__avatar user-cell__avatar--initials">{{initials(user)}}</span>
+                    }
+                    <span class="user-cell__name">{{user.name}}</span>
+                  </div>
+                </td>
+                <td class="user-cell__email">{{user.email}}</td>
+                <td>
+                  <span class="badge" [class]="user.role === 'admin' ? 'text-bg-primary' : 'text-bg-success'">{{user.role}}</span>
+                </td>
+                <td class="user-cell__date">{{user.createdAt | date:'mediumDate'}}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <app-empty-state
+        icon="bi-people"
+        [title]="emptyTitle()"
+        [message]="emptyMessage()">
+      </app-empty-state>
+    }
+  }
 </app-page-section>

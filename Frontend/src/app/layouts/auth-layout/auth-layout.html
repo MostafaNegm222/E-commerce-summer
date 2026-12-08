@@ -1,10 +1,22 @@
-<div class="container vh-100 d-flex justify-content-center align-items-center">
-  <div class="container shadow rounded-4 overflow-hidden p-0 row" style="height: 80vh;">
-    <div class="col-6 d-none d-lg-block p-0">
-      <img class="w-100 h-100 object-fit-cover" src="https://mamp.one/wp-content/uploads/2024/09/image-resources2.jpg" alt="">
-    </div>
-    <div class="col-12 col-lg-6">
+<div class="auth-shell">
+  <div class="auth-card">
+    <aside class="auth-visual d-none d-lg-flex">
+      <div class="auth-visual__inner">
+        <span class="auth-visual__mark"><i class="bi bi-bag-check-fill"></i></span>
+        <h2 class="auth-visual__title">E-Commerce Store</h2>
+        <p class="auth-visual__text">
+          A full-stack demo store: an Angular storefront in front of a live Express and
+          MongoDB API.
+        </p>
+        <ul class="auth-visual__list">
+          <li><i class="bi bi-check2"></i>Search, filter and sort a live catalogue</li>
+          <li><i class="bi bi-check2"></i>Email confirmation on every new account</li>
+          <li><i class="bi bi-check2"></i>Admin dashboard for products and users</li>
+        </ul>
+      </div>
+    </aside>
+    <section class="auth-form">
       <router-outlet></router-outlet>
-    </div>
+    </section>
   </div>
 </div>

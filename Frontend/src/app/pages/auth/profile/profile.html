@@ -1,6 +1,14 @@
 <div class="d-flex flex-column justify-content-center align-items-center my-5">
-  <img [src]="user()?.image" class="rounded-circle object-fit-cover" style="width: 90px;height: 90px;" [alt]="user()?.name">
+  <img [src]="imageUrl(user()?.image)" class="rounded-circle object-fit-cover" style="width: 90px;height: 90px;" [alt]="user()?.name">
   <h2 class="my-4">{{user()?.name}}</h2>
   <p class="my-4">{{user()?.email}}</p>
+  <div style="width: 320px;">
+    <app-image-upload
+      label="Change photo"
+      folder="e-commerce/users"
+      [previewUrl]="imageUrl(user()?.image)"
+      (uploaded)="onImageUploaded($event)"
+    ></app-image-upload>
+  </div>
   <button (click)="logout()" class="btn btn-outline-danger">Logout</button>
 </div>

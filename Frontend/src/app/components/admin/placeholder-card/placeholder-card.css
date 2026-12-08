@@ -1,0 +1,16 @@
+.admin-placeholder {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.admin-placeholder__media {
+  background-color: var(--paper-2);
+  min-height: 200px;
+}
+
+.admin-placeholder__body { padding: 1.35rem 1.4rem; }
+
+@media (max-width: 767px) {
+  .admin-placeholder { grid-template-columns: 1fr; }
+}

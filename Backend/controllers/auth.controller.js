@@ -122,8 +122,18 @@ exports.resetPassword = catchAsync(async(req,res,next) => {
 })
 
 exports.getMe = catchAsync(async (req,res,next) => {
+    // Return only the signed-in person's own profile fields. Password, the
+    // confirmation OTP, the password-reset token and the deletion flags must
+    // never travel to the browser.
+    const user = req.user.toObject ? req.user.toObject() : {...req.user}
+    delete user.password
+    delete user.confirmOTP
+    delete user.OTPExpired
+    delete user.resetToken
+    delete user.isDeleted
+    delete user.deletedAt
     res.status(200).json({
         success : true ,
-        data : req.user
+        data : user
     })
 })

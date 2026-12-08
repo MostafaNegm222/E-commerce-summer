@@ -1,6 +1,6 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
-import { IUser } from '../models/iuser';
+import { IUser, IUserImage } from '../models/iuser';
 import { ApiResponse } from '../models/api-response';
 import { firstValueFrom } from 'rxjs';
 
@@ -21,6 +21,10 @@ export class AuthService {
 
   async signup (data:Pick<IUser , "email" | "password" | "name" | "image">) {
     return firstValueFrom(this._http.post(`${this.apiLink}/signup`,data))
+  }
+
+  async updateImage (id:string , image:IUserImage) {
+    return firstValueFrom(this._http.patch(`${this.userLink}/${id}`,{image}))
   }
 
   async confirmEmail (data:Pick<IUser , "email" | "confirmOTP">) {

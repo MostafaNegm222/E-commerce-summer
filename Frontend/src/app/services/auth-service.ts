@@ -1,5 +1,5 @@
-import { HttpClient, httpResource } from '@angular/common/http';
-import { inject, Service, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { computed, inject, Service, signal } from '@angular/core';
 import { IUser, IUserImage } from '../models/iuser';
 import { ApiResponse } from '../models/api-response';
 import { firstValueFrom } from 'rxjs';
@@ -14,6 +14,11 @@ export class AuthService {
   resetToken = signal('')
   currentUser = signal<IUser | null>(null)
 
+  // Reactive copy of the saved token, so the navbar, the home page and the
+  // profile react the moment someone logs in or out.
+  private _session = signal<string | null>(localStorage.getItem("token"))
+  readonly session = this._session.asReadonly()
+  readonly isLoggedIn = computed(() => !!this._session())
 
   async login (data:Pick<IUser , "email" | "password">) {
     return firstValueFrom(this._http.post(`${this.apiLink}/login`,data))
@@ -43,8 +48,15 @@ export class AuthService {
     return localStorage.getItem("token")
   }
 
+  saveToken (token:string) {
+    localStorage.setItem("token", token)
+    this._session.set(token)
+  }
+
   logout () {
     localStorage.removeItem("token")
+    this._session.set(null)
+    this.currentUser.set(null)
   }
 
   getPayloadFromToken () {

@@ -32,21 +32,15 @@
     }
   </div>
 
-  <div class="mb-3">
-    <label for="image" class="form-label">Image</label>
-    <input
-      type="text"
-      class="form-control"
-      id="image"
-      aria-describedby="helpId"
-      placeholder="Enter product image..."
-      [formField]="productForm.image.url"
-      [class.is-invalid]="showError(productForm.image.url())"
-    />
-    @if (showError(productForm.image.url())) {
-      <small class="text-danger">{{productForm.image.url().errors()[0]?.message}}</small>
-    }
-  </div>
+  <app-image-upload
+    label="Image"
+    folder="e-commerce/products"
+    [previewUrl]="productModel().image.url"
+    (uploaded)="onImageUploaded($event)"
+  ></app-image-upload>
+  @if (showError(productForm.image.url())) {
+    <small class="text-danger d-block mb-3">{{productForm.image.url().errors()[0]?.message}}</small>
+  }
 
   <div class="mb-3">
     <label for="category" class="form-label">Category</label>

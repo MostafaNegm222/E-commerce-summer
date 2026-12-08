@@ -1,30 +1,30 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+<nav class="navbar navbar-expand-lg site-nav sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/home">
-      <i class="bi bi-bag-check-fill"></i>
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/home">
+      <span class="brand-mark"><i class="bi bi-bag-check-fill"></i></span>
       <span>E-Commerce Store</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse px-3 px-lg-0" id="navbarNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/home" routerLinkActive="active fw-bold" [routerLinkActiveOptions]="{exact:true}">Home</a>
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/about" routerLinkActive="active fw-bold" [routerLinkActiveOptions]="{exact:true}">About</a>
+          <a class="nav-link" routerLink="/about" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">About</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/products" routerLinkActive="active fw-bold" [routerLinkActiveOptions]="{exact:true}">Products</a>
+          <a class="nav-link" routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Products</a>
         </li>
-        @if (token) {
+        @if (authService.isLoggedIn()) {
           <li class="nav-item">
-            <a class="nav-link" routerLink="/auth/me" routerLinkActive="active fw-bold" [routerLinkActiveOptions]="{exact:true}">Profile</a>
+            <a class="nav-link" routerLink="/auth/me" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Profile</a>
           </li>
         } @else {
-          <li class="nav-item ms-lg-2">
-            <a class="btn btn-light btn-sm px-3 fw-semibold" routerLink="/auth/login">Login</a>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-sm btn-login px-3" routerLink="/auth/login">Login</a>
           </li>
         }
       </ul>

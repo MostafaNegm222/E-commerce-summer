@@ -19,7 +19,7 @@ export class ProductForm {
   productModel = signal<Omit<IProduct , '_id' | "createdAt" | 'updatedAt'>>({
     name : '' ,
     price : 0 ,
-    image : '' ,
+    image : { url : '' , public_id : '' } ,
     category : '' ,
     description : ''
   })
@@ -31,7 +31,7 @@ export class ProductForm {
   productForm = form(this.productModel, schema => {
     required(schema.name , {message:'Name is Required'});
     required(schema.price , {message:'price is Required'});
-    required(schema.image , {message:'image is Required'});
+    required(schema.image.url , {message:'image is Required'});
     required(schema.category , {message:'category is Required'});
     required(schema.description , {message:'description is Required'});
     minLength(schema.name ,3,{message:'Name must be 3 char or more'});

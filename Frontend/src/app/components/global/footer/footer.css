@@ -5,3 +5,10 @@
   padding: 1.35rem 1rem;
   font-size: 0.88rem;
 }
+
+/* The global paragraph colour is a dark ink, which disappears on this dark
+   footer. Let the footer text inherit the light colour instead. */
+.site-footer p {
+  color: inherit;
+  opacity: 1;
+}

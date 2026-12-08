@@ -3,7 +3,7 @@ const chalk = require("chalk")
 
 // Let the driver's server-selection window finish before Mongoose gives up
 // on a buffered query, so the real connection error is what surfaces.
-mongoose.set("bufferTimeoutMS", 15000)
+mongoose.set("bufferTimeoutMS", 25000)
 
 // Indexes left behind by earlier versions of the schema block writes: the
 // users collection still carried a unique index on a `slug` field the schema
@@ -34,7 +34,7 @@ async function connectDB() {
         .connect(process.env.PRODUCTION_DATABASE, {
             maxPoolSize: 5,
             minPoolSize: 0,
-            serverSelectionTimeoutMS: 10000,
+            serverSelectionTimeoutMS: 12000,
             socketTimeoutMS: 45000,
         })
         .then(async (connection) => {

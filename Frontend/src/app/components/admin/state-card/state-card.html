@@ -1,9 +1,21 @@
-<div class="card">
-  <div class="card-body">
-    <h5 class="card-title text-center mb-4 fw-light">Category : {{state()?._id}}</h5>
-    <p class="card-text" style="font-size: 14px;">products count : <strong>{{state()?.productsCount}}</strong></p>
-    <p class="card-text" style="font-size: 14px;">category minimum price : <strong>{{state()?.minPrice | currency}}</strong></p>
-    <p class="card-text" style="font-size: 14px;">category maximum price : <strong>{{state()?.maxPrice | currency}}</strong></p>
-    <p class="card-text" style="font-size: 14px;">category average price : <strong>{{(state()?.avgPrice).toFixed(2) | currency}}</strong></p>
-  </div> 
+<div class="state-card surface">
+  <h5 class="state-card__title">{{state()?.category || state()?._id || 'Category'}}</h5>
+  <p class="state-card__count">
+    {{state()?.productsCount}}
+    <span>products</span>
+  </p>
+  <dl class="state-card__rows">
+    <div>
+      <dt>min price</dt>
+      <dd>{{state()?.minPrice | currency}}</dd>
+    </div>
+    <div>
+      <dt>max price</dt>
+      <dd>{{state()?.maxPrice | currency}}</dd>
+    </div>
+    <div>
+      <dt>average price</dt>
+      <dd>{{(state()?.avgPrice ?? 0).toFixed(2) | currency}}</dd>
+    </div>
+  </dl>
 </div>

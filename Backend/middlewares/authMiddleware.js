@@ -6,6 +6,11 @@ const auth = async (req,res,next) => {
         const token = req.headers.authorization.split(" ")[1]   // Bearer token 
         const decode = jwt.verify(token, process.env.SECRET_KEY)
         const user = await User.findOne({isDeleted:false,_id:decode._id})
+        if (!user) {
+            // The token is still valid but the account is gone: say so instead
+            // of handing a null user to the routes that read req.user.role.
+            return next(new AppError(401,'please login again ! token is invalid'))
+        }
         req.user = user
         next()
     } else {

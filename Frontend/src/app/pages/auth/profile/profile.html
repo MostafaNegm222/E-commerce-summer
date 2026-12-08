@@ -1,14 +1,89 @@
-<div class="d-flex flex-column justify-content-center align-items-center my-5">
-  <img [src]="imageUrl(user()?.image)" class="rounded-circle object-fit-cover" style="width: 90px;height: 90px;" [alt]="user()?.name">
-  <h2 class="my-4">{{user()?.name}}</h2>
-  <p class="my-4">{{user()?.email}}</p>
-  <div style="width: 320px;">
-    <app-image-upload
-      label="Change photo"
-      folder="e-commerce/users"
-      [previewUrl]="imageUrl(user()?.image)"
-      (uploaded)="onImageUploaded($event)"
-    ></app-image-upload>
-  </div>
-  <button (click)="logout()" class="btn btn-outline-danger">Logout</button>
-</div>
+<app-page-section title="Your Profile">
+
+  @if (loading()) {
+    <div class="surface surface--pad placeholder-glow">
+      <span class="placeholder col-4 d-block mb-3"></span>
+      <span class="placeholder col-6 d-block"></span>
+    </div>
+  } @else if (error()) {
+    <div class="surface surface--pad text-center error-panel">
+      <h2 class="h4 mb-2">We couldn't load your profile</h2>
+      <p class="mb-3 text-secondary">{{error()}}</p>
+      <button (click)="logout()" class="btn btn-primary">Log in again</button>
+    </div>
+  } @else {
+    <div class="profile">
+
+      <aside class="profile__card surface">
+        <div class="profile__avatar">
+          @if (imageUrl(user()?.image)) {
+            <img [src]="imageUrl(user()?.image)" [alt]="user()?.name || 'Profile photo'">
+          } @else {
+            <span>{{initials()}}</span>
+          }
+        </div>
+        <h2 class="profile__name">{{user()?.name}}</h2>
+        <p class="profile__email">{{user()?.email}}</p>
+        <span class="badge" [class]="isAdmin() ? 'text-bg-primary' : 'text-bg-success'">
+          {{ isAdmin() ? 'Admin' : 'Customer' }}
+        </span>
+
+        <div class="profile__upload">
+          <app-image-upload
+            label="Change photo"
+            folder="e-commerce/users"
+            [previewUrl]="imageUrl(user()?.image)"
+            (uploaded)="onImageUploaded($event)"
+          ></app-image-upload>
+        </div>
+
+        <button (click)="logout()" class="btn btn-outline-danger w-100">Logout</button>
+      </aside>
+
+      <div class="profile__main">
+        <section class="surface surface--pad">
+          <h3 class="profile__section-title">Account details</h3>
+          <dl class="profile__rows">
+            <div>
+              <dt>Name</dt>
+              <dd>{{user()?.name}}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{{user()?.email}}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>{{ isAdmin() ? 'Admin' : 'Customer' }}</dd>
+            </div>
+            <div>
+              <dt>Member since</dt>
+              <dd>{{user()?.createdAt | date:'mediumDate'}}</dd>
+            </div>
+          </dl>
+        </section>
+
+        @if (isAdmin()) {
+          <section class="surface surface--pad profile__panel">
+            <h3 class="profile__section-title">Admin tools</h3>
+            <p>You have admin access. Manage the catalogue and the people who use the store.</p>
+            <div class="profile__links">
+              <a class="btn btn-primary" routerLink="/admin/dashboard">Admin dashboard</a>
+              <a class="btn btn-outline-primary" routerLink="/admin/products">Manage products</a>
+              <a class="btn btn-outline-primary" routerLink="/admin/users">Manage users</a>
+            </div>
+          </section>
+        } @else {
+          <section class="surface surface--pad profile__panel">
+            <h3 class="profile__section-title">Your store</h3>
+            <p>Browse the catalogue, search and filter products, and open any product for its full details.</p>
+            <div class="profile__links">
+              <a class="btn btn-primary" routerLink="/products">Browse products</a>
+            </div>
+          </section>
+        }
+      </div>
+
+    </div>
+  }
+</app-page-section>

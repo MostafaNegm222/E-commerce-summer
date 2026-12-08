@@ -1,9 +1,11 @@
 import { Component, effect, input, output, signal } from '@angular/core';
 import { IProduct } from '../../../models/iproduct';
 import { form, FormField, min, minLength, required, submit } from '@angular/forms/signals';
+import { ImageUpload } from '../../global/image-upload/image-upload';
+import { IUploadedImage } from '../../../services/upload-service';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, ImageUpload],
   selector: 'app-product-form',
   styleUrl: './product-form.css',
   templateUrl: './product-form.html',
@@ -38,6 +40,10 @@ export class ProductForm {
     minLength(schema.description ,3,{message:'description must be 3 char or more'});
     min(schema.price , 1 , {message : 'Price must be positive value'})
   })
+
+  onImageUploaded(image:IUploadedImage) {
+    this.productModel.update(value => ({...value , image : {url : image.url , public_id : image.public_id}}))
+  }
 
   showError(field:any) {
     return field.errors().length && (field.touched() || field.dirty())

@@ -1,35 +1,54 @@
+<app-page-section title="Admin Dashboard">
 
-<h1 class="text-center text-primary my-5">Admin Dashboard</h1>
-<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-  @for (state of productsService.status.value()?.data; track state._id) {
-
-    <div class="col">
-      <app-state-card
-        class="d-block h-100"
-        [state]="state">
-      </app-state-card>
+  @if (productsService.status.error(); as error) {
+    <div class="surface surface--pad text-center error-panel">
+      <h2 class="h4 mb-2">Can't fetch the statistics</h2>
+      <p class="mb-0 text-secondary">{{error.message}}</p>
+    </div>
+  } @else if (productsService.status.isLoading()) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+      @for (p of [1,2,3]; track $index) {
+        <div class="col">
+          <div class="surface surface--pad placeholder-glow">
+            <span class="placeholder col-6 mb-3"></span>
+            <span class="placeholder col-8 d-block mb-2"></span>
+            <span class="placeholder col-5 d-block"></span>
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (productsService.status.value()?.data?.length) {
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+      @for (state of productsService.status.value()?.data; track $index) {
+        <div class="col">
+          <app-state-card
+            class="d-block h-100"
+            [state]="state">
+          </app-state-card>
+        </div>
+      }
     </div>
 
-  }
+    <h2 class="dashboard-subtitle">Top Products</h2>
 
-</div>
-
-<h2 class="text-primary text-center my-5">
-  Top Products
-</h2>
-
-<div class="row g-4">
-
-  @for (state of productsService.status.value()?.data; track state._id) {
-
-    <div class="col-12">
-      <app-product-card
-        class="d-block"
-        [product]="state.mostExpProduct">
-      </app-product-card>
+    <div class="row g-4">
+      @for (state of productsService.status.value()?.data; track $index) {
+        @if (state.mostExpProduct) {
+          <div class="col-12">
+            <app-product-card
+              class="d-block"
+              [product]="state.mostExpProduct">
+            </app-product-card>
+          </div>
+        }
+      }
     </div>
-
+  } @else {
+    <app-empty-state
+      icon="bi-bar-chart"
+      title="No catalogue data yet"
+      message="Statistics appear here once the store has products. Add the first one from Manage Products.">
+      <a class="btn btn-primary" routerLink="/admin/products/new">Add Product</a>
+    </app-empty-state>
   }
-
-</div>
-
+</app-page-section>

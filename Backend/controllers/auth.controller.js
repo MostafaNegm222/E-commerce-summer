@@ -24,8 +24,15 @@ exports.signup = catchAsync(async (req,res,next) => {
     const OTPExpired = Date.now() + 10 * 60 * 1000 
     // save user in database 
     const user = await User.create({email,name,image,password:hashPassword,confirmOTP,OTPExpired})
-    // send otp to email
-    sendEmail(email,"Confirm Email",template(otp,name,"Confirm Email"))
+    // send otp to email - wait for the send so a failure is reported instead of
+    // leaving a user who never got a code. Roll the account back so he can retry.
+    try {
+        await sendEmail(email,"Confirm Email",template(otp,name,"Confirm Email"))
+    } catch (err) {
+        console.error("Confirmation email failed:",err.message)
+        await User.findByIdAndDelete(user._id)
+        return next(new AppError(502,`We couldn't send the confirmation code to ${email}. Please try again in a moment.`))
+    }
 
     user.isDeleted = undefined
     user.confirmOTP = undefined
@@ -83,8 +90,14 @@ exports.forgetPassword = catchAsync(async (req,res,next) => {
     const resetToken = await crypto.randomBytes(32).toString("hex")
     findUser.resetToken = resetToken
     await findUser.save()
-    const link = `http://localhost:4200/auth/reset-password/${resetToken}`
-    sendEmail(email,"Reset Password",template(link,findUser.name,"Reset Password"))
+    const frontendUrl = process.env.FRONTEND_URL || "https://e-commerce-summer.vercel.app"
+    const link = `${frontendUrl}/auth/reset-password/${resetToken}`
+    try {
+        await sendEmail(email,"Reset Password",template(link,findUser.name,"Reset Password"))
+    } catch (err) {
+        console.error("Reset email failed:",err.message)
+        return next(new AppError(502,`We couldn't send the reset link to ${email}. Please try again in a moment.`))
+    }
     res.status(200).json({
         success : true ,
         message : 'link sent to email'

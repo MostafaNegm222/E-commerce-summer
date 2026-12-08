@@ -1,0 +1,15 @@
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-toolbar__count {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+}
+
+.error-panel { border-color: #e8cdc8; }

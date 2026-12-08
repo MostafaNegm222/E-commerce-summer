@@ -1,8 +1,19 @@
 <app-page-section title="Manage Products Page">
 
+  <div class="admin-toolbar">
+    @if (productService.products.value(); as res) {
+      <p class="admin-toolbar__count mb-0">{{res.productsCount}} products in the catalogue</p>
+    } @else {
+      <p class="admin-toolbar__count mb-0">Catalogue</p>
+    }
+    <button (click)="router.navigateByUrl('admin/products/new')" class="btn btn-primary">Add Product</button>
+  </div>
+
   @if (productService.products.error(); as error) {
-    <h2 class="text-danger text-center">Can't fetch data</h2>
-    <h4 class="text-danger text-center">{{error.message}}</h4>
+    <div class="surface surface--pad text-center error-panel">
+      <h2 class="h4 mb-2">Can't fetch data</h2>
+      <p class="mb-0 text-secondary">{{error.message}}</p>
+    </div>
   } @else if (productService.products.isLoading()) {
     <div class="row row-cols-1 g-4">
       @for (p of [1,2,3,4]; track index ; let index = $index) {
@@ -12,22 +23,22 @@
       }
     </div>
   } @else if (productService.products.value(); as res) {
-    <div class="d-flex justify-content-end my-4">
-      <button (click)="router.navigateByUrl('admin/products/new')" class="btn btn-primary">Add Product</button>
-    </div>
-    <div class="row row-cols-1  g-4">
+    <div class="row row-cols-1 g-4">
       @for (p of res.data; track p._id) {
         <div class="col">
           <app-product-card [product]="p">
           </app-product-card>
         </div>
       } @empty {
-        <h2 class="w-100 text-center text-primary">No products to show</h2>
+        <div class="col-12">
+          <app-empty-state
+            icon="bi-box-seam"
+            title="No products to show"
+            message="Nothing has been added to the catalogue yet. Use Add Product to create the first one.">
+            <button (click)="router.navigateByUrl('admin/products/new')" class="btn btn-primary">Add Product</button>
+          </app-empty-state>
+        </div>
       }
     </div>
   }
 </app-page-section>
-
-
-
-

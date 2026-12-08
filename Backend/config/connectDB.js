@@ -1,12 +1,9 @@
 const mongoose = require("mongoose")
 const chalk = require("chalk")
 
-// Surface database outages to requests in 5 seconds instead of the
-// default 10 seconds of silent buffering.
-mongoose.set("bufferTimeoutMS", 5000)
-
-// Reuse one connection across serverless invocations on Vercel
-let cached = global.mongooseConnection
+// Let the driver's server-selection window finish before Mongoose gives up
+// on a buffered query, so the real connection error is what surfaces.
+mongoose.set("bufferTimeoutMS", 15000)
 
 // Indexes left behind by earlier versions of the schema block writes: the
 // users collection still carried a unique index on a `slug` field the schema
@@ -26,24 +23,40 @@ async function dropStaleIndexes() {
     }
 }
 
+// On Vercel every cold start runs this module again and several invocations can
+// arrive at once, so the connection promise is cached on globalThis: one
+// connect per instance, shared by every request that instance serves, instead
+// of a new pool per invocation.
 async function connectDB() {
-    if (cached) return cached
-    try {
-        cached = await mongoose.connect(process.env.PRODUCTION_DATABASE, {
-            serverSelectionTimeoutMS: 5000,
+    if (global._mongooseConn) return global._mongooseConn
+
+    global._mongooseConn = mongoose
+        .connect(process.env.PRODUCTION_DATABASE, {
+            maxPoolSize: 5,
+            minPoolSize: 0,
+            serverSelectionTimeoutMS: 10000,
+            socketTimeoutMS: 45000,
         })
-        global.mongooseConnection = cached
-        console.log(chalk.bgRed(`Database is connected successfully ✅ in ${cached.connection.name}`));
-        try {
-            await dropStaleIndexes()
-        } catch (error) {
-            console.error("Index check failed:", error.message)
-        }
-        return cached
-    } catch (error) {
-        cached = null
-        console.error("Database connection failed:", error.message)
-    }
+        .then(async (connection) => {
+            console.log(chalk.bgRed(`Database is connected successfully ✅ in ${connection.connection.name}`))
+            if (!global._indexesChecked) {
+                global._indexesChecked = true
+                try {
+                    await dropStaleIndexes()
+                } catch (error) {
+                    console.error("Index check failed:", error.message)
+                }
+            }
+            return connection
+        })
+        .catch((error) => {
+            global._mongooseConn = null
+            global._indexesChecked = false
+            console.error("Database connection failed:", error.message)
+            throw error
+        })
+
+    return global._mongooseConn
 }
 
 module.exports = connectDB

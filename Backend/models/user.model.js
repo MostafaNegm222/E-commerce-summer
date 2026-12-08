@@ -19,7 +19,14 @@ const userSchema = new mongoose.Schema({
         select : false
     },
     image : {
-        type :String
+        url : {
+            type : String ,
+            trim : true
+        },
+        public_id : {
+            type : String ,
+            default : ''
+        }
     },
     role : {
         type : String ,

@@ -1,0 +1,19 @@
+<div class="mb-3">
+  <label class="form-label">{{label()}}</label>
+  <input
+    type="file"
+    class="form-control"
+    accept="image/*"
+    [disabled]="uploading()"
+    (change)="onFileSelected($event)"
+  />
+  @if (uploading()) {
+    <small class="text-muted">Uploading image...</small>
+  }
+  @if (error()) {
+    <small class="text-danger d-block">{{error()}}</small>
+  }
+  @if (previewUrl()) {
+    <img [src]="previewUrl()" alt="preview" class="img-thumbnail mt-2" style="height: 120px; object-fit: cover;">
+  }
+</div>

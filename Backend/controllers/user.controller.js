@@ -6,13 +6,15 @@ const catchAsync = require("../utils/catchAsync")
 
 exports.getAllUsers = catchAsync(async (req,res,next) => {        
         let features = new ApiFeatures(User.find({isDeleted : false}),req.query).filter().fields().sort().search().pagination()
-        const users = await features.query    
+        const users = await features.query.lean()
         const usersCount = await User.countDocuments({isDeleted:false,...features.filterQuery,...features.searchQuery})
+        // Strip account secrets before the list leaves the API.
+        const safeUsers = users.map(({resetToken, confirmOTP, OTPExpired, isDeleted, deletedAt, ...rest}) => rest)
         res.status(200).json({
             success :true ,
             usersCount ,
-            results : users.length,
-            data : users
+            results : safeUsers.length,
+            data : safeUsers
         })
 })
 
@@ -75,4 +77,3 @@ exports.DeleteUser = catchAsync(async (req,res,next) => {
     if(!user) return next(new AppError(404,`No user found with this id ${req.params.id}`))
     res.status(204).send()
 })
-

@@ -40,11 +40,11 @@
       id="image"
       aria-describedby="helpId"
       placeholder="Enter product image..."
-      [formField]="productForm.image"
-      [class.is-invalid]="showError(productForm.image())"
+      [formField]="productForm.image.url"
+      [class.is-invalid]="showError(productForm.image.url())"
     />
-    @if (showError(productForm.image())) {
-      <small class="text-danger">{{productForm.image().errors()[0]?.message}}</small>
+    @if (showError(productForm.image.url())) {
+      <small class="text-danger">{{productForm.image.url().errors()[0]?.message}}</small>
     }
   </div>
 

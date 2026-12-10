@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    name: Backend tests (Jest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Backend/package-lock.json
+      # npm install rather than npm ci: the Backend lock file lags package.json,
+      # so npm ci refuses to run. Refresh the lock and switch this back to npm ci.
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  frontend:
+    name: Frontend build and tests (Vitest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx ng build
+      - run: npx ng test --watch=false
+        env:
+          CHROME_BIN: /usr/bin/google-chrome

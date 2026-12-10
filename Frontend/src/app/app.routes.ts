@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './guards/auth-guard';
 import { roleGuard } from './guards/role-guard';
 import { loginGuard } from './guards/login-guard';
 
@@ -12,7 +11,7 @@ export const routes: Routes = [
       { path: 'home', loadComponent: () => import('./pages/user/home/home').then(m => m.Home) },
       { path: 'about', loadComponent: () => import('./pages/user/about/about').then(m => m.About) },
       { path: 'auth/me', loadComponent: () => import('./pages/auth/profile/profile').then(m => m.Profile) },
-      { path: 'products', loadComponent: () => import('./pages/user/products/products').then(m => m.Products), canActivate: [authGuard] },
+      { path: 'products', loadComponent: () => import('./pages/user/products/products').then(m => m.Products) },
       { path: 'products/:id', loadComponent: () => import('./pages/user/product-details/product-details').then(m => m.ProductDetails) },
     ]
   },

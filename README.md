@@ -117,5 +117,5 @@ Measured on the live storefront with Lighthouse (desktop, December 2026): **perf
 
 - No cart or checkout: the store shows a catalogue and accounts, it does not take orders or money.
 - No admin account creation from the UI. An admin is made by hand in the database or with `Backend` access, by design.
-- The `Backend` lock file lags `package.json`, so the CI job installs with `npm install` instead of `npm ci`. Refresh the lock and switch it back when convenient.
+- The `Backend` lock file lags `package.json`, so the CI job installs with `npm install` instead of `npm ci`. To switch it: `cd Backend && rm -rf node_modules package-lock.json && npm install`, commit the new lock, then change the workflow's Backend step to `npm ci`.
 - The API allows any origin (`cors({origin:"*"})`); fine for a demo, worth narrowing for a real deployment.

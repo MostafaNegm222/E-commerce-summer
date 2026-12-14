@@ -1,13 +1,13 @@
 <article class="product-card">
   <div class="product-card__media">
-    <img [src]="product()?.image?.url" [alt]="product()?.name || 'Product image'" loading="lazy">
+    <img [src]="imageSrc()" [alt]="product()?.name || 'Product image'" loading="lazy" decoding="async">
     <span class="product-card__price">{{product()?.price | currency}}</span>
     @if (product()?.category) {
       <span class="product-card__category">{{product()?.category}}</span>
     }
   </div>
   <div class="product-card__body">
-    <h5 class="product-card__title">{{product()?.name}}</h5>
+    <h2 class="product-card__title">{{product()?.name}}</h2>
     <p class="product-card__text">{{product()?.description}}</p>
     <div class="product-card__actions">
       <ng-content></ng-content>

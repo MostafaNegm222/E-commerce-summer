@@ -4,7 +4,8 @@ const AppError = require("../utils/AppError")
 const auth = async (req,res,next) => {
     if (req.headers.authorization) {
         const token = req.headers.authorization.split(" ")[1]   // Bearer token 
-        const decode = jwt.verify(token, process.env.SECRET_KEY)
+        // Pin the algorithm: a token must be signed the way this API signs them.
+    const decode = jwt.verify(token, process.env.SECRET_KEY, { algorithms: ["HS256"] })
         const user = await User.findOne({isDeleted:false,_id:decode._id})
         if (!user) {
             // The token is still valid but the account is gone: say so instead

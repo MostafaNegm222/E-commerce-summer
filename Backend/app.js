@@ -10,6 +10,10 @@ const globalError = require("./middlewares/globalError")
 
 const app = express()
 app.set("query parser" , "extended")
+// The API sits behind the host's proxy, so read the caller's address from the
+// first X-Forwarded-For hop. Without this the rate limiter would see the proxy
+// on every request and put all callers in one bucket.
+app.set("trust proxy" , 1)
 
 app.use(express.json())
 app.use(morgan("dev"))

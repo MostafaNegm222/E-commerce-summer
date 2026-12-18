@@ -13,11 +13,14 @@ E-Commerce (Angular + Express) is a portfolio project. This file says what is pr
 - The account list and the deleted-account list are admin-only, and responses strip the reset and confirmation fields before they leave the API.
 - Profile pictures are resized in the browser and uploaded to Cloudinary with a signature the API issues to a signed-in account, so the Cloudinary secret never reaches the client.
 - No secrets live in the repository. `Backend/.env.example` carries names and placeholders only.
+- The routes that take a password or a one-time code are rate limited per caller: login and email confirmation ten attempts per fifteen minutes, signup and password-reset mail five per hour, each budget counted on its own so one route cannot spend another's. A blocked caller gets `429` with `Retry-After`. The counters are per process, so on a serverless host a warm instance keeps its own tally (see the limits below).
 
 ## Known limits
 
 - CORS is open to any origin (`cors({ origin: "*" })`). It is a public read API with token auth, so this does not hand out data, but a real deployment should name its client.
-- There is no rate limiting, no Helmet-style security headers and no `mongo-sanitize`. Login and signup should be slowed down before this carries real accounts.
+- There is no Helmet-style security header set and no `mongo-sanitize`. Express 5 does not run query selectors from user input on its own, and the controllers pass typed values, but a real deployment should still add both.
+- The rate limiter counts in memory, so it is a speed bump rather than a wall: several warm instances each allow their own budget, and a restart forgets the tally. Behind a shared store (Redis, Upstash) it would be exact.
+- The rate limiter keys on the caller's address, so a whole office or mobile network behind one address shares a budget.
 - The JWT is kept in the browser's local storage, so an XSS bug would expose it. The app renders user text through Angular's default escaping and has no raw-HTML sinks.
 - Passwords need only six characters.
 - The admin UI can add products; editing and deleting them is available in the API but not in the screens yet.

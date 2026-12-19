@@ -7,6 +7,7 @@ const userRouter = require("./routes/user.route")
 const authRouter = require("./routes/auth.route")
 const uploadRouter = require("./routes/upload.route")
 const globalError = require("./middlewares/globalError")
+const securityHeaders = require("./middlewares/securityHeaders")
 
 const app = express()
 app.set("query parser" , "extended")
@@ -14,8 +15,13 @@ app.set("query parser" , "extended")
 // first X-Forwarded-For hop. Without this the rate limiter would see the proxy
 // on every request and put all callers in one bucket.
 app.set("trust proxy" , 1)
+// Do not advertise the framework in every response.
+app.disable("x-powered-by")
 
-app.use(express.json())
+// A JSON body this API accepts is small; anything larger is not a request it
+// should spend memory reading.
+app.use(express.json({ limit: "100kb" }))
+app.use(securityHeaders)
 app.use(morgan("dev"))
 app.use(cors({
     origin: "*"

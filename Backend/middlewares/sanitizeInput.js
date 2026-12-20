@@ -5,7 +5,10 @@
 // controller. Express 5 exposes req.query through a getter, so this checks the
 // input instead of rewriting it.
 
-const OPERATOR_OR_PATH = /^\$|\./
+// A name that holds "$", "." or a bracket is never a field this API reads.
+// The bracket case matters: a host that parses `price[$gt]=0` the simple way
+// hands over the literal name "price[$gt]", which is just as much an attempt.
+const OPERATOR_OR_PATH = /[$.[\]]/
 
 function findForbiddenName(value, path) {
   if (Array.isArray(value)) {

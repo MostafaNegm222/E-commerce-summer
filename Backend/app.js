@@ -8,6 +8,7 @@ const authRouter = require("./routes/auth.route")
 const uploadRouter = require("./routes/upload.route")
 const globalError = require("./middlewares/globalError")
 const securityHeaders = require("./middlewares/securityHeaders")
+const sanitizeInput = require("./middlewares/sanitizeInput")
 
 const app = express()
 app.set("query parser" , "extended")
@@ -22,6 +23,7 @@ app.disable("x-powered-by")
 // should spend memory reading.
 app.use(express.json({ limit: "100kb" }))
 app.use(securityHeaders)
+app.use(sanitizeInput)
 app.use(morgan("dev"))
 app.use(cors({
     origin: "*"

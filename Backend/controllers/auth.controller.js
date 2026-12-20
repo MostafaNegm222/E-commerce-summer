@@ -11,8 +11,14 @@ const template = require("../utils/emailTemplate");
 
 const jwtSign = promisify(jwt.sign)
 
+// Everything these routes look an account up by must arrive as text. An object
+// in that position is not a typo: it is how a Mongo operator gets smuggled into
+// a query, and the middleware in front of these routes already refuses one.
+const isText = (value) => typeof value === "string" && value.length > 0
+
 exports.signup = catchAsync(async (req,res,next) => {
     const {email,password,name,image} = req.body
+    if(!isText(email) || !isText(password) || !isText(name)) return next(new AppError(400,`name, email and password are required`))
     // email if email exist
     const findUser = await User.findOne({email,isDeleted:false})
     if(findUser) return next(new AppError(400,`This email is already used`))
@@ -47,6 +53,7 @@ exports.signup = catchAsync(async (req,res,next) => {
 
 exports.confirmEmail = catchAsync(async (req,res,next) => {
     const {email,confirmOTP} = req.body 
+    if(!isText(email) || !isText(confirmOTP)) return next(new AppError(400,`email and code are required`))
     // check if email is exist 
     const findUser = await User.findOne({isDeleted:false,email})
     if(!findUser) return next(new AppError(400,`This email doesn't exist please signup first!`))
@@ -68,6 +75,7 @@ exports.confirmEmail = catchAsync(async (req,res,next) => {
 
 exports.login = catchAsync(async (req,res,next) => {
     const {email,password} = req.body 
+    if(!isText(email) || !isText(password)) return next(new AppError(400,`Invalid Credential`))
     const findUser = await User.findOne({isDeleted:false,email}).select("+password")
     if(!findUser) return next(new AppError(400, `Invalid Credential`))
     if(!findUser.isConfirmed) return next(new AppError(400, `This email isn't confirm please confirm first !`))
@@ -85,6 +93,7 @@ exports.login = catchAsync(async (req,res,next) => {
 
 exports.forgetPassword = catchAsync(async (req,res,next) => {
     const {email} = req.body 
+    if(!isText(email)) return next(new AppError(404,'this email is not found'))
     const findUser = await User.findOne({isDeleted:false,email})
     if(!findUser) return next(new AppError(404,'this email is not found'))
     const resetToken = await crypto.randomBytes(32).toString("hex")
@@ -108,6 +117,7 @@ exports.forgetPassword = catchAsync(async (req,res,next) => {
 exports.resetPassword = catchAsync(async(req,res,next) => {
     const {token} = req.params 
     const {password} = req.body 
+    if(!isText(token) || !isText(password)) return next(new AppError(400,`The rest Token is invalid or expired`))
     const findUser = await User.findOne({isDeleted:false,resetToken:token})
     if(!findUser) return next(new AppError(400,`The rest Token is invalid or expired`))
     if(password.length < 6) return next(new AppError(400,`password must be 6 char or more`))

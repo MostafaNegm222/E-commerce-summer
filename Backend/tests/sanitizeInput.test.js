@@ -66,6 +66,12 @@ describe("sanitizeInput", () => {
     expect(res.statusCode).toBe(400)
   })
 
+  test("refuses a bracketed operator, which a simple parser keeps in the name", () => {
+    const { next, res } = run({ body: {}, query: { "price[$gt]": "0" }, params: {} })
+    expect(next).not.toHaveBeenCalled()
+    expect(res.statusCode).toBe(400)
+  })
+
   test("does not echo the field name back to the caller", () => {
     const { res } = run({ body: { email: { $gt: "" } }, query: {}, params: {} })
     expect(JSON.stringify(res.body)).not.toContain("$gt")

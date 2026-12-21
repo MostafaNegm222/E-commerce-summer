@@ -33,7 +33,7 @@ export class Signup {
     required(schema.image.url , {message: "Image is Required"}),
     // pattern(schema.email , )
     minLength(schema.name,3,{message:"Name must be 3 char or more"})
-    minLength(schema.password,6,{message:"Password must be 6 char or more"})
+    minLength(schema.password,8,{message:"Password must be 8 char or more"})
   })
 
   onImageUploaded (image:IUploadedImage) {

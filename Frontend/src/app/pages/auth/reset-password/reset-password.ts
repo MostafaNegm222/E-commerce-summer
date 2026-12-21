@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { AuthService } from '../../../services/auth-service';
 import { IUser } from '../../../models/iuser';
 import { form, FormField, minLength, required, submit } from '@angular/forms/signals';
-import { ActivatedRoute, Router} from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { toast } from 'ngx-sonner';
 
 @Component({
@@ -27,8 +27,8 @@ export class ResetPassword implements OnInit {
 
 
   resetForm = form(this.resetModel , schema => {
-    required(schema.password , {message: "password is Required"}),
-    minLength(schema.password,6,{message:"password must be 6 char or more"})
+    required(schema.password , {message: "password is required"}),
+    minLength(schema.password,8,{message:"password must be 8 char or more"})
   })
 
   showError (field:any) {

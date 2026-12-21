@@ -120,7 +120,7 @@ exports.resetPassword = catchAsync(async(req,res,next) => {
     if(!isText(token) || !isText(password)) return next(new AppError(400,`The rest Token is invalid or expired`))
     const findUser = await User.findOne({isDeleted:false,resetToken:token})
     if(!findUser) return next(new AppError(400,`The rest Token is invalid or expired`))
-    if(password.length < 6) return next(new AppError(400,`password must be 6 char or more`))
+    if(password.length < 8) return next(new AppError(400,`password must be 8 char or more`))
     const hashPassword = await bcrypt.hash(password,+process.env.SALT_ROUNDS)
     findUser.password = hashPassword
     findUser.resetToken = undefined 

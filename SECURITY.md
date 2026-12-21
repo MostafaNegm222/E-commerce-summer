@@ -4,6 +4,7 @@ E-Commerce (Angular + Express) is a portfolio project. This file says what is pr
 
 ## What is in place
 
+- A password must be at least eight characters. The rule lives in the schema and in the signup and reset routes, so it holds whatever the client sends, and the two screens say the same thing instead of letting the server be the first to object.
 - Passwords are hashed with bcryptjs using the `SALT_ROUNDS` setting, and the hash is `select: false` so it never leaves the API by accident.
 - A new account gets a six-digit one-time code, stored only as a bcrypt hash with a ten-minute expiry. The plain code only ever travels in the email. Login refuses an account until the code is confirmed.
 - Sessions are JWTs signed with HS256 and expiring after seven days. The verification pins the algorithm, so a token must be signed the way this API signs them.
@@ -24,7 +25,6 @@ E-Commerce (Angular + Express) is a portfolio project. This file says what is pr
 - The rate limiter counts in memory, so it is a speed bump rather than a wall: several warm instances each allow their own budget, and a restart forgets the tally. Behind a shared store (Redis, Upstash) it would be exact.
 - The rate limiter keys on the caller's address, so a whole office or mobile network behind one address shares a budget.
 - The JWT is kept in the browser's local storage, so an XSS bug would expose it. The app renders user text through Angular's default escaping and has no raw-HTML sinks.
-- Passwords need only six characters.
 - The admin UI can add products; editing and deleting them is available in the API but not in the screens yet.
 
 ## Reporting

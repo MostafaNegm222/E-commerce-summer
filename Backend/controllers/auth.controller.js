@@ -16,9 +16,15 @@ const jwtSign = promisify(jwt.sign)
 // a query, and the middleware in front of these routes already refuses one.
 const isText = (value) => typeof value === "string" && value.length > 0
 
+// The schema checks the length of what it stores, and what it stores is the
+// hash, so the plain password has to be measured here, before it is hashed.
+const MIN_PASSWORD_LENGTH = 8
+const shortPassword = (password) => isText(password) && password.length < MIN_PASSWORD_LENGTH
+
 exports.signup = catchAsync(async (req,res,next) => {
     const {email,password,name,image} = req.body
     if(!isText(email) || !isText(password) || !isText(name)) return next(new AppError(400,`name, email and password are required`))
+    if(shortPassword(password)) return next(new AppError(400,`password must be ${MIN_PASSWORD_LENGTH} char or more`))
     // email if email exist
     const findUser = await User.findOne({email,isDeleted:false})
     if(findUser) return next(new AppError(400,`This email is already used`))
@@ -120,7 +126,7 @@ exports.resetPassword = catchAsync(async(req,res,next) => {
     if(!isText(token) || !isText(password)) return next(new AppError(400,`The rest Token is invalid or expired`))
     const findUser = await User.findOne({isDeleted:false,resetToken:token})
     if(!findUser) return next(new AppError(400,`The rest Token is invalid or expired`))
-    if(password.length < 8) return next(new AppError(400,`password must be 8 char or more`))
+    if(shortPassword(password)) return next(new AppError(400,`password must be ${MIN_PASSWORD_LENGTH} char or more`))
     const hashPassword = await bcrypt.hash(password,+process.env.SALT_ROUNDS)
     findUser.password = hashPassword
     findUser.resetToken = undefined 

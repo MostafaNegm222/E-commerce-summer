@@ -54,7 +54,7 @@ It is a normal customer account, created for the demo: it can browse the catalog
 
 ## 4. Technologies
 
-- **Frontend**: Angular ^22.1.0 (standalone components, signals, `httpResource`, lazy routes), Bootstrap ^5.3.8 with @ng-bootstrap/ng-bootstrap ^21.0.0, bootstrap-icons, ngx-sonner toasts, RxJS ~7.8.0, TypeScript ~6.0.2, Vitest ^5.0.0 with jsdom
+- **Frontend**: Angular ^22.1.0 (standalone components, signals, `httpResource`, lazy routes), Bootstrap ^5.3.8 with @ng-bootstrap/ng-bootstrap ^21.0.0, bootstrap-icons, nxg-sonner toasts, RxJS ~7.8.0, TypeScript ~6.0.2, Vitest ^5.0.0 with jsdom
 - **Backend**: Node.js, Express ^5.2.1, MongoDB with Mongoose ^9.9.5, JWT ^9.0.3, bcryptjs ^3.0.3, Nodemailer ^10.0.1, nanoid, morgan, cors, dotenv, Jest ^30.5.2
 - **Services**: Vercel for both deployments, MongoDB Atlas for the database, Cloudinary for image uploads, an SMTP account for the confirmation and reset emails
 - **CI**: GitHub Actions, `.github/workflows/ci.yml`
@@ -118,4 +118,4 @@ Measured on the live storefront with Lighthouse (desktop, December 2026): **perf
 - No cart or checkout: the store shows a catalogue and accounts, it does not take orders or money.
 - No admin account creation from the UI. An admin is made by hand in the database or with `Backend` access, by design.
 - The `Backend` lock file lags `package.json`, so the CI job installs with `npm install` instead of `npm ci`. To switch it: `cd Backend && rm -rf node_modules package-lock.json && npm install`, commit the new lock, then change the workflow's Backend step to `npm ci`.
-- The API allows any origin (`cors({origin:"*"})`); fine for a demo, worth narrowing for a real deployment.
+- The API answers browsers only from the storefront and its preview deployments (`Backend/utils/allowedOrigins.js`). Another front end would need its origin added there.

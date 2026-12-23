@@ -13,6 +13,7 @@ E-Commerce (Angular + Express) is a portfolio project. This file says what is pr
 - An account may read and update only its own record (`selfOrAdmin`), and the update drops `role`, `isConfirmed` and `password` from a non-admin request, so nobody can promote themselves. Passwords only change through the reset-password route, which hashes them.
 - The account list and the deleted-account list are admin-only, and responses strip the reset and confirmation fields before they leave the API.
 - Profile pictures are resized in the browser and uploaded to Cloudinary with a signature the API issues to a signed-in account, so the Cloudinary secret never reaches the client.
+- A browser may read this API only from the storefront and its preview deployments: the origin list lives in `Backend/utils/allowedOrigins.js`, allowed callers get the `Access-Control-Allow-Origin` header back, and any other site gets no header at all. Requests with no origin (a health check, a server-to-server call) are unaffected.
 - No secrets live in the repository. `Backend/.env.example` carries names and placeholders only.
 - Every response carries the headers this JSON API needs: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, no device permissions, and `Cross-Origin-Resource-Policy: cross-origin` so the storefront on another host can still read it. `X-Powered-By` is off, and a JSON body over 100 kB is refused with 413 before it is parsed.
 - A request that carries a Mongo operator (`$gt`, `$ne`) or a dotted field name anywhere in its body, query string or route params is refused with `400` before a controller sees it, and the auth routes separately require their email, password and code fields to be text. This was a real hole: `{"email": {"$gt": ""}}` on the deployed login used to match an account instead of failing.
@@ -20,7 +21,7 @@ E-Commerce (Angular + Express) is a portfolio project. This file says what is pr
 
 ## Known limits
 
-- CORS is open to any origin (`cors({ origin: "*" })`). It is a public read API with token auth, so this does not hand out data, but a real deployment should name its client.
+- The origin list is short and maintained by hand: a second front end, a custom domain or a partner site needs its origin added to `Backend/utils/allowedOrigins.js`, or its browser calls will be dropped.
 - Query building is not schema-validated: the routes refuse Mongo operators and dotted field names, and the auth routes demand text, but nothing checks every other field against an expected shape.
 - The rate limiter counts in memory, so it is a speed bump rather than a wall: several warm instances each allow their own budget, and a restart forgets the tally. Behind a shared store (Redis, Upstash) it would be exact.
 - The rate limiter keys on the caller's address, so a whole office or mobile network behind one address shares a budget.

@@ -9,6 +9,7 @@ const uploadRouter = require("./routes/upload.route")
 const globalError = require("./middlewares/globalError")
 const securityHeaders = require("./middlewares/securityHeaders")
 const sanitizeInput = require("./middlewares/sanitizeInput")
+const { corsOrigin } = require("./utils/allowedOrigins")
 
 const app = express()
 app.set("query parser" , "extended")
@@ -25,8 +26,10 @@ app.use(express.json({ limit: "100kb" }))
 app.use(securityHeaders)
 app.use(sanitizeInput)
 app.use(morgan("dev"))
+// Only the storefront and its previews may read this API from a browser; see
+// utils/allowedOrigins.js for the list and the reasoning.
 app.use(cors({
-    origin: "*"
+    origin: corsOrigin
 }))
 
 
